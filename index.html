@@ -1,0 +1,234 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101923">
+<meta name="description" content="Discover Tile Triple — a beautiful tile matching puzzle with relaxing gameplay, clever challenges and thousands of levels.">
+<title>Tile Triple — Match. Think. Unwind.</title>
+<style>
+:root {
+  --bg:#101923;
+  --panel:#192632;
+  --gold:#e8c477;
+  --gold2:#b88b43;
+  --cream:#fff3d7;
+  --muted:#b9c4c9;
+  --teal:#4cc5aa;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;background:
+ radial-gradient(ellipse at 50% 5%,#244b50 0%,transparent 42%),
+ linear-gradient(180deg,#101923,#0b141c);
+ color:var(--cream);font-family:Arial,sans-serif;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.wrap{width:min(1120px,92%);margin:auto}
+header{
+ position:sticky;top:0;z-index:10;
+ background:#101923eF;backdrop-filter:blur(16px);
+ border-bottom:1px solid #ffffff12;
+}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:21px;letter-spacing:.5px}
+.logo{
+ width:43px;height:43px;border-radius:14px;
+ display:grid;place-items:center;
+ background:linear-gradient(145deg,#fff2ce,#c99b4c);
+ color:#24342e;font-size:23px;
+ box-shadow:0 5px 18px #0008,inset 0 2px 3px #fff;
+}
+.navlinks{display:flex;gap:27px;color:var(--muted);font-size:14px}
+.navlinks a:hover{color:var(--gold)}
+.lang{
+ border:1px solid #c49a55;border-radius:30px;padding:9px 15px;
+ color:var(--gold);background:#1b2b31;cursor:pointer
+}
+.hero{padding:85px 0 70px;display:grid;grid-template-columns:1.05fr .95fr;gap:45px;align-items:center}
+.eyebrow{color:var(--teal);font-size:12px;letter-spacing:3px;font-weight:bold}
+h1{font-size:clamp(42px,6vw,72px);line-height:1.04;margin:18px 0}
+h1 span{color:var(--gold)}
+.lead{font-size:18px;line-height:1.8;color:var(--muted);max-width:540px}
+.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
+.btn{
+ display:inline-flex;align-items:center;justify-content:center;gap:9px;
+ padding:15px 23px;border-radius:14px;font-weight:bold;
+ border:1px solid var(--gold2);transition:.2s;
+}
+.btn.primary{background:linear-gradient(135deg,#f4d58d,#bd8c3e);color:#241b10;box-shadow:0 8px 25px #d4a54b30}
+.btn.secondary{background:#ffffff08;color:var(--cream)}
+.btn:hover{transform:translateY(-3px);filter:brightness(1.08)}
+.note{font-size:12px;color:#91a1a7;margin-top:14px}
+.showcase{
+ min-height:440px;border:1px solid #d7b66b70;border-radius:30px;
+ background:
+ radial-gradient(circle at 50% 35%,#386d70 0%,transparent 55%),
+ linear-gradient(145deg,#203c42,#10232b);
+ box-shadow:0 25px 70px #0008,inset 0 1px 0 #fff3;
+ display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;
+}
+.showcase:before,.showcase:after{
+ content:"";position:absolute;border:1px solid #e8c47740;border-radius:50%;
+ width:330px;height:330px;
+}
+.showcase:after{width:390px;height:390px}
+.tilefield{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,86px);gap:12px;transform:rotate(-7deg)}
+.tile{
+ height:112px;border-radius:15px;border:2px solid #fff1ce;
+ background:linear-gradient(145deg,#fff9e9,#d9c9a4);
+ box-shadow:0 9px 0 #987b4d,0 15px 22px #0008,inset 0 3px 5px white;
+ display:grid;place-items:center;color:#245a53;font-size:38px;
+ text-shadow:0 1px 1px #fff;
+}
+.tile:nth-child(2),.tile:nth-child(4){transform:translateY(17px)}
+.tile:nth-child(5){background:linear-gradient(145deg,#f5d98c,#b88337);color:#62421b}
+.floatlabel{
+ position:absolute;bottom:24px;left:50%;transform:translateX(-50%);
+ white-space:nowrap;background:#122a2b;border:1px solid #d6b15c;
+ padding:11px 18px;border-radius:30px;color:var(--gold);font-size:13px
+}
+section{padding:65px 0}
+.sectionhead{text-align:center;margin-bottom:34px}
+.sectionhead h2{font-size:clamp(28px,4vw,40px);margin:0 0 12px}
+.sectionhead p{color:var(--muted);line-height:1.7}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.feature{
+ padding:25px;border-radius:20px;background:linear-gradient(145deg,#1d3039,#15232c);
+ border:1px solid #ffffff14;box-shadow:0 12px 30px #0003
+}
+.feature .ico{font-size:28px}
+.feature h3{color:var(--gold);margin:15px 0 9px}
+.feature p{color:var(--muted);line-height:1.7;font-size:14px;margin:0}
+.how{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:step
+}
+.step{padding:24px;border:1px solid #d6b15c40;border-radius:18px;background:#172731}
+.step strong{color:var(--gold);font-size:23px}
+.step p{color:var(--muted);line-height:1.7}
+.downloadbox{
+ text-align:center;padding:48px 25px;border-radius:28px;
+ border:1px solid #d6b15c80;
+ background:radial-gradient(ellipse at top,#315653,#172630 70%);
+ box-shadow:0 20px 60px #0005
+}
+.downloadbox h2{font-size:34px;margin:0 0 12px}
+.downloadbox p{color:var(--muted);line-height:1.7}
+.downloadbox .btn{margin-top:15px}
+.downloadbox .btn.disabled{opacity:.55;cursor:default}
+footer{padding:30px 0;border-top:1px solid #ffffff15;color:#8fa0a7;font-size:13px}
+.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:760px){
+ .navlinks{display:none}
+ .hero{grid-template-columns:1fr;padding:55px 0 35px;gap:28px}
+ .showcase{min-height:350px}
+ .tilefield{grid-template-columns:repeat(3,70px);gap:10px}
+ .tile{height:94px;font-size:31px}
+ .features,.how{grid-template-columns:1fr}
+ section{padding:45px 0}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap nav">
+  <a class="brand" href="#">
+   <span class="logo">✦</span>
+   <span>TILE TRIPLE</span>
+  </a>
+  <nav class="navlinks">
+   <a href="#features" data-en="Features" data-ar="المميزات">Features</a>
+   <a href="#how" data-en="How to Play" data-ar="طريقة اللعب">How to Play</a>
+   <a href="#download" data-en="Download" data-ar="التحميل">Download</a>
+  </nav>
+  <button class="lang" id="langBtn">العربية</button>
+ </div>
+</header>
+
+<main>
+ <div class="wrap hero">
+  <div>
+   <div class="eyebrow" data-en="A BEAUTIFUL PUZZLE EXPERIENCE" data-ar="تجربة ألغاز مختلفة وجميلة">A BEAUTIFUL PUZZLE EXPERIENCE</div>
+   <h1 data-en="Match tiles.<br><span>Refresh your mind.</span>" data-ar="طابق البلاطات.<br><span>جدّد نشاط عقلك.</span>">Match tiles.<br><span>Refresh your mind.</span></h1>
+   <p class="lead" data-en="Enter a world of elegant tiles, clever challenges and satisfying moments. Play at your own pace, sharpen your strategy and enjoy the journey." data-ar="ادخل عالمًا من البلاطات الأنيقة والتحديات الذكية واللحظات الممتعة. العب بإيقاعك الخاص وطوّر استراتيجيتك واستمتع بالرحلة.">Enter a world of elegant tiles, clever challenges and satisfying moments. Play at your own pace, sharpen your strategy and enjoy the journey.</p>
+   <div class="actions">
+    <a class="btn primary" href="#download" data-en="↓ Get the Game" data-ar="↓ احصل على اللعبة">↓ Get the Game</a>
+    <a class="btn secondary" href="#how" data-en="Discover the Game" data-ar="اكتشف اللعبة">Discover the Game</a>
+   </div>
+   <div class="note" data-en="Designed for Android • Play offline • Your journey, your pace" data-ar="مصممة لأندرويد • العب دون إنترنت • رحلتك وبإيقاعك">Designed for Android • Play offline • Your journey, your pace</div>
+  </div>
+  <div class="showcase" aria-label="Decorative tile illustration">
+   <div class="tilefield">
+    <div class="tile">❋</div><div class="tile">☯</div><div class="tile">✿</div>
+    <div class="tile">◉</div><div class="tile">✦</div><div class="tile">❖</div>
+   </div>
+   <div class="floatlabel" data-en="THINK • MATCH • UNWIND" data-ar="فكّر • طابق • استمتع">THINK • MATCH • UNWIND</div>
+  </div>
+ </div>
+
+ <section id="features">
+  <div class="wrap">
+   <div class="sectionhead">
+    <h2 data-en="More than a matching game" data-ar="أكثر من مجرد لعبة مطابقة">More than a matching game</h2>
+    <p data-en="A thoughtful mix of strategy, discovery and relaxing play." data-ar="مزيج ممتع من التفكير والاكتشاف واللعب الهادئ.">A thoughtful mix of strategy, discovery and relaxing play.</p>
+   </div>
+   <div class="features">
+    <article class="feature"><div class="ico">🧩</div><h3 data-en="Clever Challenges" data-ar="تحديات ذكية">Clever Challenges</h3><p data-en="Explore different board layouts and matching rules that keep every stage interesting." data-ar="اكتشف تشكيلات مختلفة للوحة وقواعد مطابقة تجعل كل مرحلة ممتعة.">Explore different board layouts and matching rules that keep every stage interesting.</p></article>
+    <article class="feature"><div class="ico">🌙</div><h3 data-en="Play at Your Pace" data-ar="العب بإيقاعك">Play at Your Pace</h3><p data-en="Enjoy a calmer puzzle session with audio and visual settings you can adjust." data-ar="استمتع بجلسة ألغاز هادئة مع إعدادات صوت وصورة يمكنك ضبطها.">Enjoy a calmer puzzle session with audio and visual settings you can adjust.</p></article>
+    <article class="feature"><div class="ico">🏆</div><h3 data-en="Progress & Rewards" data-ar="التقدم والمكافآت">Progress & Rewards</h3><p data-en="Advance through worlds, complete missions and collect achievements along the way." data-ar="تقدم عبر العوالم وأكمل المهام واجمع الإنجازات خلال رحلتك.">Advance through worlds, complete missions and collect achievements along the way.</p></article>
+   </div>
+  </div>
+ </section>
+
+ <section id="how">
+  <div class="wrap">
+   <div class="sectionhead">
+    <h2 data-en="How to play" data-ar="طريقة اللعب">How to play</h2>
+    <p data-en="Simple to begin. Rewarding to master." data-ar="سهلة في البداية، وممتعة مع إتقانها.">Simple to begin. Rewarding to master.</p>
+   </div>
+   <div class="how">
+    <div class="step"><strong>01</strong><h3 data-en="Choose an available tile" data-ar="اختر بلاطة متاحة">Choose an available tile</h3><p data-en="Select a tile that is not covered and can be reached from the sides." data-ar="اختر بلاطة غير مغطاة ويمكن الوصول إليها من الجوانب.">Select a tile that is not covered and can be reached from the sides.</p></div>
+    <div class="step"><strong>02</strong><h3 data-en="Build a matching set" data-ar="كوّن مجموعة متطابقة">Build a matching set</h3><p data-en="Collect matching tiles in the tray according to the current level's rule." data-ar="اجمع البلاطات المتطابقة في الصينية وفق قاعدة المرحلة الحالية.">Collect matching tiles in the tray according to the current level's rule.</p></div>
+    <div class="step"><strong>03</strong><h3 data-en="Clear the board" data-ar="أكمل اللوحة">Clear the board</h3><p data-en="Plan your moves, clear the board and unlock your next challenge." data-ar="خطط لحركاتك وأفرغ اللوحة وافتح التحدي التالي.">Plan your moves, clear the board and unlock your next challenge.</p></div>
+   </div>
+  </div>
+ </section>
+
+ <section id="download">
+  <div class="wrap">
+   <div class="downloadbox">
+    <div class="eyebrow">YOUR NEXT PUZZLE ADVENTURE</div>
+    <h2 data-en="Ready to play Tile Triple?" data-ar="مستعد لتجربة Tile Triple؟">Ready to play Tile Triple?</h2>
+    <p data-en="The official Android download will be available here when the release is ready." data-ar="سيكون تحميل نسخة أندرويد الرسمية متاحًا هنا عند تجهيز الإصدار للنشر.">The official Android download will be available here when the release is ready.</p>
+    <a class="btn primary disabled" href="#download" aria-disabled="true" data-en="Coming Soon" data-ar="قريبًا">Coming Soon</a>
+    <div class="note" data-en="Stay tuned for the first public release." data-ar="تابعنا لمعرفة موعد الإصدار العام الأول.">Stay tuned for the first public release.</div>
+   </div>
+  </div>
+ </section>
+</main>
+
+<footer>
+ <div class="wrap foot">
+  <span>© <span id="year"></span> Tile Triple. All rights reserved.</span>
+  <span data-en="A little focus. A lot of fun." data-ar="قليل من التركيز، والكثير من المتعة.">A little focus. A lot of fun.</span>
+ </div>
+</footer>
+<script>
+document.getElementById("year").textContent=new Date().getFullYear();
+const btn=document.getElementById("langBtn");
+let lang="en";
+btn.addEventListener("click",()=>{
+ lang=lang==="en"?"ar":"en";
+ document.documentElement.lang=lang;
+ document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+ document.querySelectorAll("[data-en]").forEach(el=>{
+  el.innerHTML=el.getAttribute("data-"+lang);
+ });
+ btn.textContent=lang==="ar"?"English":"العربية";
+});
+</script>
+</body>
+</html>
